@@ -1,0 +1,767 @@
+@font-face {
+    font-family: 'Respira';
+    src: url('assets/fonts/Respira-Black-Trial.otf') format('opentype');
+    font-weight: 900;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Canvas */
+    --canvas: #000000;
+    --canvas-alt: #000000;
+
+    /* Ink */
+    --ink-primary: #FFFFFF;
+    --ink-accent: #FFFFFF;
+
+    /* Cube face colors */
+    --color-1: #000000;
+    --color-2: #000000;
+    --color-3: #000000;
+    --color-4: #000000;
+    --color-5: #000000;
+    --color-6: #000000;
+
+    /* Typography */
+    --font-display: 'Fira Mono', monospace;
+    --font-heading: 'Fira Mono', monospace;
+    --font-body: 'Fira Mono', monospace;
+}
+
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+body {
+    background-color: var(--canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    letter-spacing: 0;
+}
+
+#grain-overlay {
+    display: none;
+}
+
+
+/*LAYOUT SYSTEM*/
+#container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: opacity 0.6s ease;
+}
+
+.page.hidden {
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.page.active {
+    opacity: 1;
+    pointer-events: all;
+    z-index: 10;
+}
+
+/*ENTRY PAGE — pixel values from Figma canvas (1680×1117), converted to vw/vh */
+#entry-page {
+    padding: 0;
+    overflow: hidden;
+}
+
+.macbook-pro-16-8 {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    font-size: 0.85vw;
+    font-family: var(--font-body);
+    color: var(--ink-primary);
+}
+
+/* Title — top:168.17, left:81.06, font-size:300, width:1565.9, line-height:105.24% */
+.the-book-of-container {
+    position: absolute;
+    top: 15.05vh;
+    left: 4.83vw;
+    font-size: 17.86vw;
+    line-height: 105.24%;
+    font-weight: 900;
+    font-family: 'Respira', serif;
+    width: 93.21vw;
+    margin: 0;
+}
+
+.span  { letter-spacing: -0.11em; }
+.span2 { letter-spacing: -0.05em; }
+.span3 { letter-spacing: -0.1em; }
+
+/* Title particle effect */
+.title.particles-active {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Description — bottom-anchored to match form baseline */
+.imagine-a-book-container {
+    position: absolute;
+    bottom: 4vh;
+    left: 4.83vw;
+    width: 39.17vw;
+    line-height: 1.55;
+    margin: 0;
+}
+
+/* Form group — bottom-anchored */
+.rectangle-parent {
+    position: absolute;
+    bottom: 3vh;
+    right: 4.83vw;
+    width: 34vw;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 1.2vw;
+}
+
+.form-glyph {
+    font-size: 4vw;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-bottom: 1.2vh;
+}
+
+.form-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Label — top:0, left:0 */
+.give-me-a {
+    margin: 0 0 1.2vh 0;
+}
+
+#login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4vh;
+}
+
+.form-input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.71vw; /* ~12px */
+}
+
+/* Input box — top:41.39, left:0, width:506.3, height:33.2, border:3px solid #fff */
+.group-child {
+    width: 100%;
+    height: 2.97vh;
+    background: transparent;
+    border: 3px solid #fff;
+    outline: none;
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    font-size: 0.85vw;
+    padding: 0 0.6vw;
+    box-sizing: border-box;
+}
+
+.group-child::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.error {
+    font-size: 0.95vw;
+    font-family: var(--font-body);
+    color: var(--ink-primary);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    margin: 0;
+}
+
+.error.visible {
+    opacity: 0.6;
+}
+
+/* Header labels — top:67.26 */
+.el-libro-de {
+    position: absolute;
+    top: 6.02vh;
+    left: 5.57vw;
+}
+
+.jorge-luis-borges {
+    position: absolute;
+    top: 6.02vh;
+    left: 48.98vw;
+}
+
+.div {
+    position: absolute;
+    top: 6.02vh;
+    right: 4.83vw;
+}
+
+/*LIGHT MODE*/
+.light-mode {
+    --canvas: #FFFFFF;
+    --canvas-alt: #FFFFFF;
+    --ink-primary: #000000;
+    --ink-accent: #000000;
+    --color-1: #000000;
+    --color-2: #000000;
+    --color-3: #000000;
+    --color-4: #000000;
+    --color-5: #000000;
+    --color-6: #000000;
+}
+
+.light-mode .face-content {
+    color: #FFFFFF;
+}
+
+/*MODE TOGGLE*/
+#mode-toggle {
+    position: fixed;
+    top: 4vh;
+    left: 2vw;
+    font-size: 3.5vw;
+    background: transparent;
+    border: none;
+    color: var(--ink-primary);
+    cursor: pointer;
+    z-index: 1000;
+    padding: 0;
+    line-height: 1;
+    transition: opacity 0.2s ease;
+}
+
+@media (hover: hover) {
+    #mode-toggle:hover {
+        opacity: 0.6;
+    }
+}
+
+/*CUBE PAGE*/
+#cube-page {
+    justify-content: center;
+    align-items: center;
+}
+
+.cubes-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.cube-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.scene {
+    width: 400px;
+    height: 400px;
+    perspective: 2000px;
+    cursor: grab;
+}
+
+.scene:active {
+    cursor: grabbing;
+}
+
+.cube {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(-20deg) rotateY(-30deg);
+    transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.cube-face {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    user-select: none;
+    border: 1.5px solid #fff;
+    backface-visibility: hidden;
+}
+
+/* Face transforms */
+.front {
+    transform: rotateY(0deg) translateZ(200px);
+}
+
+.right {
+    transform: rotateY(90deg) translateZ(200px);
+}
+
+.back {
+    transform: rotateY(180deg) translateZ(200px);
+}
+
+.left {
+    transform: rotateY(-90deg) translateZ(200px);
+}
+
+.top {
+    transform: rotateX(90deg) translateZ(200px);
+}
+
+.bottom {
+    transform: rotateX(-90deg) translateZ(200px);
+}
+
+/* Face colors */
+.front {
+    background-color: var(--color-1);
+}
+
+.right {
+    background-color: var(--color-4);
+}
+
+.back {
+    background-color: var(--color-3);
+}
+
+.left {
+    background-color: var(--color-2);
+}
+
+.top {
+    background-color: var(--color-5);
+}
+
+.bottom {
+    background-color: var(--color-6);
+}
+
+.face-content {
+    text-align: center;
+    transform: translateZ(1px);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2.5rem;
+    color: var(--ink-primary);
+}
+
+.face-content.story-mode {
+    padding: 3rem;
+    overflow: hidden;
+}
+
+.face-content.story-mode p {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    font-weight: 400;
+    margin: 0;
+}
+
+/*FLOW MODE*/
+.cubes-container.flow-mode {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    padding: 0;
+    background: var(--canvas);
+}
+
+.cubes-container.flow-mode .cube-wrapper {
+    display: none;
+    
+}
+
+/* Flow Items */
+.flow-item {
+    position: absolute;
+    width: 250px;
+    height: auto;
+    min-height: 150px;
+    background: var(--canvas);
+    border: 1.5px solid var(--ink-accent);
+    color: var(--ink-primary);
+    padding: 2%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    font-weight: 400;
+    transition:
+        opacity 0.5s ease,
+        transform 0.1s linear,
+        width 0.5s ease,
+        height 0.5s ease,
+        background-color 0.5s ease;
+    opacity: 1;
+    z-index: 10;
+    pointer-events: auto;
+}
+
+.flow-item.focused {
+    z-index: 100;
+    background: var(--canvas);
+    border: 1.5px solid var(--ink-accent);
+}
+
+.flow-item.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/*CONTROLS & VIDEO*/
+.control-btn {
+    pointer-events: auto;
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    background: transparent;
+    border: 1.5px solid var(--ink-accent);
+    color: var(--ink-accent);
+    padding: 0.8rem 2rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: 0;
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.4s ease-out;
+    margin: 0;
+}
+
+.control-btn:hover {
+    background: var(--ink-accent);
+    color: var(--canvas);
+}
+
+.video-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 200px;
+    height: 150px;
+
+    overflow: hidden;
+    z-index: 100;
+    box-shadow: none;
+    border: 1.5px solid var(--ink-accent);
+    background: var(--ink-primary);
+}
+
+.cubes-container.flow-mode~.video-container {
+    display: block;
+}
+
+.input_video {
+    display: none;
+}
+
+.output_canvas {
+    width: 100%;
+    height: 100%;
+    transform: scaleX(-1);
+}
+
+.mobile-yarn-divider {
+    display: none;
+}
+
+/*RESPONSIVE DESIGN*/
+@media (max-width: 1024px) {
+    .scene,
+    .cube-face {
+        width: 300px;
+        height: 300px;
+    }
+
+    .front  { transform: rotateY(0deg)    translateZ(150px); }
+    .right  { transform: rotateY(90deg)   translateZ(150px); }
+    .back   { transform: rotateY(180deg)  translateZ(150px); }
+    .left   { transform: rotateY(-90deg)  translateZ(150px); }
+    .top    { transform: rotateX(90deg)   translateZ(150px); }
+    .bottom { transform: rotateX(-90deg)  translateZ(150px); }
+}
+
+@media (max-width: 768px) {
+    /* Entry page — scale up base font so vw-derived sizes read on tablet/phone */
+    .macbook-pro-16-8 {
+        font-size: 2.8vw;
+    }
+
+    .form-glyph {
+        font-size: 9vw;
+        margin-bottom: 1vh;
+    }
+
+    .rectangle-parent {
+        width: 44vw;
+        gap: 2vw;
+    }
+
+    .group-child {
+        font-size: 2.8vw;
+        height: 4vh;
+        border-width: 2px;
+    }
+
+    .error {
+        font-size: 2.8vw;
+    }
+
+    /* Hide the middle header label — overlaps on narrow screens */
+    .jorge-luis-borges {
+        display: none;
+    }
+
+    /* Cube */
+    .scene,
+    .cube-face {
+        width: 240px;
+        height: 240px;
+    }
+
+    .front  { transform: rotateY(0deg)    translateZ(120px); }
+    .right  { transform: rotateY(90deg)   translateZ(120px); }
+    .back   { transform: rotateY(180deg)  translateZ(120px); }
+    .left   { transform: rotateY(-90deg)  translateZ(120px); }
+    .top    { transform: rotateX(90deg)   translateZ(120px); }
+    .bottom { transform: rotateX(-90deg)  translateZ(120px); }
+
+    .face-content.story-mode {
+        padding: 1.5rem;
+    }
+
+    .face-content.story-mode p {
+        font-size: 0.9rem;
+    }
+
+    /* Mode toggle */
+    #mode-toggle {
+        font-size: 8vw;
+    }
+
+    /* Hide hand-tracking video — MediaPipe skipped on touch devices */
+    .video-container {
+        display: none;
+    }
+
+    /* Controls */
+    .control-btn {
+        bottom: 20px;
+        padding: 0.6rem 1.5rem;
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+
+    .flow-item {
+        width: 180px;
+        min-height: 120px;
+        font-size: 0.85rem;
+        padding: 3%;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Allow scroll if stacked content overflows */
+    #entry-page {
+        overflow-y: auto;
+    }
+
+    /* Switch from Figma absolute layout to vertical flex */
+    .macbook-pro-16-8 {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: 100%;
+        padding: 14vw 8vw 10vw;
+        font-size: 3vw;
+        overflow: visible;
+    }
+
+    /* Un-absolute all entry-page children so they flow in the column */
+    .the-book-of-container {
+        position: static;
+        font-size: 18vw;
+        width: 100%;
+        flex: 1 0 auto;
+        display: block;
+        text-align: center;
+        margin: 0;
+        padding: 14vw 0 6vw;
+    }
+
+    .mobile-yarn-divider {
+        display: block;
+        text-align: center;
+        font-size: 40vw;
+        width: 100%;
+        margin-bottom: 35vw;
+    }
+
+    .imagine-a-book-container {
+        position: static;
+        width: 100%;
+        margin-bottom: 6vw;
+    }
+
+    .rectangle-parent {
+        position: static;
+        width: 100%;
+        right: auto;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2vw;
+    }
+
+    .div {
+        display: none;
+    }
+
+    .el-libro-de {
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+    }
+
+    .give-me-a {
+        margin-bottom: 2vh;
+    }
+
+    /* Remove the side glyph on phone — not enough horizontal space */
+    .form-glyph {
+        display: none;
+    }
+
+    /* Touch-friendly input: 16px prevents iOS auto-zoom, 44px meets touch target size */
+    .group-child {
+        font-size: 16px;
+        height: 44px;
+        border-width: 2px;
+    }
+
+    .error {
+        font-size: 3.5vw;
+    }
+
+    /* Cube */
+    .scene,
+    .cube-face {
+        width: 200px;
+        height: 200px;
+    }
+
+    .front  { transform: rotateY(0deg)    translateZ(100px); }
+    .right  { transform: rotateY(90deg)   translateZ(100px); }
+    .back   { transform: rotateY(180deg)  translateZ(100px); }
+    .left   { transform: rotateY(-90deg)  translateZ(100px); }
+    .top    { transform: rotateX(90deg)   translateZ(100px); }
+    .bottom { transform: rotateX(-90deg)  translateZ(100px); }
+
+    .face-content.story-mode p {
+        font-size: 0.8rem;
+    }
+
+    #mode-toggle {
+        font-size: 14vw;
+        top: 3vh;
+        left: 4vw;
+        right: auto;
+    }
+}
+
+/* Phone landscape — content is short, keep cube visible */
+@media (max-height: 500px) and (orientation: landscape) {
+    .the-book-of-container {
+        font-size: 14vw;
+        top: 8vh;
+    }
+
+    .imagine-a-book-container,
+    .el-libro-de,
+    .jorge-luis-borges,
+    .div {
+        display: none;
+    }
+
+    .rectangle-parent {
+        top: 76vh;
+        right: 3vw;
+        width: 38vw;
+    }
+
+    .scene,
+    .cube-face {
+        width: 220px;
+        height: 220px;
+    }
+
+    .front  { transform: rotateY(0deg)    translateZ(110px); }
+    .right  { transform: rotateY(90deg)   translateZ(110px); }
+    .back   { transform: rotateY(180deg)  translateZ(110px); }
+    .left   { transform: rotateY(-90deg)  translateZ(110px); }
+    .top    { transform: rotateX(90deg)   translateZ(110px); }
+    .bottom { transform: rotateX(-90deg)  translateZ(110px); }
+}
+
+/*YARNDINGS ACCENTS*/
+.yarn-inline {
+    font-family: 'Yarndings 12', serif;
+    font-weight: 900;
+}
+
+/*INTRO*/
+#intro-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #000;
+    z-index: 500;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+}
+
+#intro-bg-canvas {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+}
+

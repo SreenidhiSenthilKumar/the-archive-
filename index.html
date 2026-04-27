@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Archive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&family=Yarndings+12&display=swap"
+        rel="stylesheet">
+    <script>
+        if (!('ontouchstart' in window) && navigator.maxTouchPoints === 0) {
+            ['camera_utils', 'control_utils', 'drawing_utils'].forEach(lib => {
+                const s = document.createElement('script');
+                s.src = `https://cdn.jsdelivr.net/npm/@mediapipe/${lib}/${lib}.js`;
+                s.crossOrigin = 'anonymous';
+                document.head.appendChild(s);
+            });
+            const hands = document.createElement('script');
+            hands.src = 'https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js';
+            hands.crossOrigin = 'anonymous';
+            document.head.appendChild(hands);
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Global Grain Overlay -->
+    <div id="grain-overlay"></div>
+
+    <div id="container">
+        <!-- Page 1: Entry -->
+        <section id="entry-page" class="page active">
+            <div class="macbook-pro-16-8">
+                <h1 class="the-book-of-container title">The<span class="span"> </span>Book<br>of<span class="span2"> </span>Sand</h1>
+                <span class="mobile-yarn-divider yarn-inline">R</span>
+
+                <p class="imagine-a-book-container">Imagine a book that is a physical labyrinth,<span class="span3"> </span>a volume with no first or last page, where every time you turn a leaf, others sprout infinitely in between.</p>
+
+                <div class="rectangle-parent">
+                    <span class="yarn-inline form-glyph">R</span>
+                    <div class="form-content">
+                        <p class="give-me-a">Give me a design source url to enter</p>
+                        <form id="login-form">
+                            <div class="form-input-row">
+                                <input type="url" id="url-code" class="group-child" placeholder="" required autocomplete="off">
+                            </div>
+                            <p id="error-message" class="error">Invalid URL.</p>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="el-libro-de"><span class="yarn-inline">R</span> El libro de arena <span class="yarn-inline">R</span></div>
+                <div class="jorge-luis-borges"><span class="yarn-inline">R</span> Jorge Luis Borges <span class="yarn-inline">R</span></div>
+                <div class="div"><span class="yarn-inline">R</span> 1975 <span class="yarn-inline">R</span></div>
+            </div>
+        </section>
+
+        <!-- Page 2: Cubes -->
+        <section id="cube-page" class="page hidden">
+            <div class="cubes-container">
+                <!-- Cube 1 -->
+                <div class="cube-wrapper">
+                    <div class="scene" id="text-scene">
+                        <div class="cube" id="text-cube">
+                            <div class="cube-face front">
+                                <div class="face-content story-mode">
+                                    <p>The line is made up of an infinite number of points; the plane of an infinite
+                                        number of lines.</p>
+                                </div>
+                            </div>
+                            <div class="cube-face back">
+                                <div class="face-content story-mode">
+                                    <p> During the course of our conversation,
+                                        which was not to last an hour, I found out that he came from the Orkneys. I
+                                        invited him in, pointing to a chair. </p>
+                                </div>
+                            </div>
+                            <div class="cube-face right">
+                                <div class="face-content story-mode">
+                                    <p> He said, "I don't only sell Bibles. I
+                                        can show you a holy book I came across on the outskirts of Bikaner. </p>
+                                </div>
+                            </div>
+                            <div class="cube-face left">
+                                <div class="face-content story-mode">
+                                    <p> On the
+                                        spine were the words "Holy Writ" and, below them, "Bombay." "Nineteenth century,
+                                        probably," I remarked. </p>
+                                </div>
+                            </div>
+                            <div class="cube-face top">
+                                <div class="face-content story-mode">
+                                    <p>The pages were worn and typographically poor, double columns, as in a Bible. In
+                                        the upper corners were Arabic numbers.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="cube-face bottom">
+                                <div class="face-content story-mode">
+                                    <p>" I lost the Book of Sand on one of the basement's musty shelves.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <button id="mode-toggle" class="yarn-inline">R</button>
+
+            <div class="controls-hint">
+                <button id="format-btn" class="control-btn">Change Mode</button>
+            </div>
+
+            <div class="video-container">
+                <video class="input_video"></video>
+                <canvas class="output_canvas"></canvas>
+            </div>
+        </section>
+    </div>
+    <div id="intro-screen">
+        <canvas id="intro-bg-canvas"></canvas>
+    </div>
+    <script src="main.js"></script>
+</body>
+
+</html>
